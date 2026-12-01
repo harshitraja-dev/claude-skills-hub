@@ -32,6 +32,8 @@ jobs:
           node-version: 22
 
       - name: Crawl GitHub
+        # Pushes only redeploy the committed data; crawling runs daily or on manual dispatch.
+        if: github.event_name != 'push'
         # Code search needs a token tied to a user. Add a fine-grained PAT
         # (public repos, read-only) as the GH_SEARCH_TOKEN secret.
         # Without it the crawl still runs on the default token, but may find less.
@@ -41,6 +43,7 @@ jobs:
         run: node scripts/crawl.mjs
 
       - name: Commit data
+        if: github.event_name != 'push'
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
