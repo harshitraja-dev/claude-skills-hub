@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Claude Skills Hub: search open-source Claude skills & plugins</title>
+  <meta name="description" content="Search and browse trending open-source Claude Agent Skills, Claude Code plugins and plugin marketplaces, catalogued daily from GitHub." />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23c15f3c'/%3E%3Cpath d='M16 7v18M7 16h18M10 10l12 12M22 10 10 22' stroke='%23fff' stroke-width='2.6' stroke-linecap='round'/%3E%3C/svg%3E" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header class="top">
+    <div class="wrap">
+      <p class="eyebrow">Open-source catalog · updated daily</p>
+      <h1>Claude Skills <em>Hub</em></h1>
+      <p class="tag">Find trending Claude Agent Skills, Claude Code plugins and plugin marketplaces. Everything is collected from GitHub, open-source licensed, and sorted into categories.</p>
+      <ul class="stats" id="stats"><li>Loading catalog…</li></ul>
+    </div>
+  </header>
+
+  <div class="bar">
+    <div class="wrap">
+      <div class="controls">
+        <label class="search">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+          <input id="q" type="search" placeholder="Search skills, plugins, repos…" autocomplete="off" aria-label="Search" />
+          <kbd>/</kbd>
+        </label>
+        <select id="sort" aria-label="Sort">
+          <option value="trending">🔥 Trending</option>
+          <option value="stars">★ Most stars</option>
+          <option value="updated">Recently updated</option>
+          <option value="name">A–Z</option>
+        </select>
+      </div>
+      <div class="tabs" id="types" role="tablist"></div>
+      <div class="chips" id="cats"></div>
+    </div>
+  </div>
+
+  <main class="wrap">
+    <p class="count" id="count"></p>
+    <div class="grid" id="grid"></div>
+    <button id="more" class="more" hidden>Show more</button>
+  </main>
+
+  <footer class="wrap foot">
+    <span>Only open-source-licensed repos are listed; forks and archived repos are skipped. Content belongs to its authors.</span>
+    <span><a href="https://github.com/harshitraja-dev/claude-skills-hub">Source &amp; how to get listed</a> · <a href="https://harshitraja-dev.github.io/">Built by Harshit Raja</a></span>
+  </footer>
+
+  <script src="app.js" type="module"></script>
+</body>
+</html>
